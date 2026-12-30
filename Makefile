@@ -23,7 +23,7 @@ cover-html: cover
 vet:
 	go vet ./...
 
-# Requires golangci-lint: go install github.com/golangci/golangci-lint/cmd/golangci-lint@latest
+# Requires golangci-lint: go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.16.0
 lint:
 	golangci-lint run ./...
 

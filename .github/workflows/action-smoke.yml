@@ -24,6 +24,11 @@ jobs:
         with:
           go-version-file: go.mod
 
+      - name: Check release installation and cleanup
+        if: runner.os != 'Windows'
+        shell: bash
+        run: /bin/bash scripts/test-install-release.sh
+
       # Copy the passing fixture into a throwaway project *inside* the workspace
       # so the action runs against a real, self-contained module while all input
       # and output paths stay within GITHUB_WORKSPACE (required by the action's

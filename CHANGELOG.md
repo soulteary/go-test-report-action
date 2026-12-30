@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.4] - 2026-12-30
+
+### Fixed
+- Clean up temporary files after installing a release and support unauthenticated
+  downloads with macOS Bash 3.2.
+
+### Changed
+- Build the CLI with Go 1.27.5 and `golang.org/x/tools` v0.54.0. The action
+  continues to use the target project's Go version when running tests.
+- Update CI to golangci-lint-action v10.0.0, golangci-lint v2.16.0 and
+  govulncheck v1.11.0. Sign release assets with cosign v3.1.7.
+
+## [1.1.3] - 2026-10-22
+
+### Changed
+- Build with Go 1.27.3 and restore the target project's Go toolchain before
+  running its tests. Pin the released report actions in CI.
+
+## [1.1.2] - 2026-10-11
+
 ### Fixed
 - The release workflow now runs when a Release is published, not only on the tag
   push. GitHub skips push-triggered runs when the head commit message contains
@@ -112,7 +132,10 @@ for the first time, replacing the per-run source build.
   Markdown report, self-contained SVG coverage badge, and JSON output, with a
   GitHub Actions Job Summary, coverage gates, and optional in-repo write-back.
 
-[Unreleased]: https://github.com/soulteary/go-test-report-action/compare/v1.1.1...HEAD
+[Unreleased]: https://github.com/soulteary/go-test-report-action/compare/v1.1.4...HEAD
+[1.1.4]: https://github.com/soulteary/go-test-report-action/compare/v1.1.3...v1.1.4
+[1.1.3]: https://github.com/soulteary/go-test-report-action/compare/v1.1.2...v1.1.3
+[1.1.2]: https://github.com/soulteary/go-test-report-action/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/soulteary/go-test-report-action/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/soulteary/go-test-report-action/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/soulteary/go-test-report-action/releases/tag/v1.0.0
