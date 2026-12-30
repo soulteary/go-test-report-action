@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [1.1.4] - 2026-12-30
 
+### Fixed
+- Clean up temporary files after installing a release and support unauthenticated
+  downloads with macOS Bash 3.2.
+
 ### Changed
 - Build the CLI with Go 1.27.5 and `golang.org/x/tools` v0.54.0. The action
   continues to use the target project's Go version when running tests.

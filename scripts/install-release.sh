@@ -33,6 +33,15 @@ detect_arch() {
   esac
 }
 
+# Avoid empty array expansion under Bash 3.2 with nounset enabled.
+curl_release() {
+  if [ -n "${GITHUB_TOKEN:-}" ]; then
+    curl -fsSL -H "Authorization: Bearer ${GITHUB_TOKEN}" "$@"
+  else
+    curl -fsSL "$@"
+  fi
+}
+
 resolve_version() {
   # Resolve "latest" to a concrete tag via the GitHub API. Requires curl.
   local ver="$1"
@@ -41,12 +50,8 @@ resolve_version() {
     return 0
   fi
   local api="https://api.github.com/repos/${REPO}/releases/latest"
-  local auth=()
-  if [ -n "${GITHUB_TOKEN:-}" ]; then
-    auth=(-H "Authorization: Bearer ${GITHUB_TOKEN}")
-  fi
   local tag
-  tag="$(curl -fsSL "${auth[@]}" "$api" | grep -m1 '"tag_name"' | sed -E 's/.*"tag_name" *: *"([^"]+)".*/\1/')"
+  tag="$(curl_release "$api" | grep -m1 '"tag_name"' | sed -E 's/.*"tag_name" *: *"([^"]+)".*/\1/')"
   if [ -z "$tag" ]; then
     log "could not resolve latest release tag"
     return 1
@@ -82,18 +87,13 @@ main() {
 
   local asset="${BIN_NAME}_${version}_${os}_${arch}.${ext}"
   local base="https://github.com/${REPO}/releases/download/${version}"
-  local tmp
+  # EXIT runs after main returns, so this path must outlive its local scope.
   tmp="$(mktemp -d)"
   trap 'rm -rf "$tmp"' EXIT
 
-  local auth=()
-  if [ -n "${GITHUB_TOKEN:-}" ]; then
-    auth=(-H "Authorization: Bearer ${GITHUB_TOKEN}")
-  fi
-
   log "downloading ${base}/${asset}"
-  curl -fsSL "${auth[@]}" -o "${tmp}/${asset}" "${base}/${asset}"
-  curl -fsSL "${auth[@]}" -o "${tmp}/checksums.txt" "${base}/checksums.txt"
+  curl_release -o "${tmp}/${asset}" "${base}/${asset}"
+  curl_release -o "${tmp}/checksums.txt" "${base}/checksums.txt"
 
   # Verify SHA256 from checksums.txt for our asset only.
   local want got
