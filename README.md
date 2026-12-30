@@ -35,9 +35,9 @@ coverage data.
 ```yaml
 - uses: actions/checkout@v7
 - id: test
-  uses: soulteary/go-test-report-action@v1.1.2
+  uses: soulteary/go-test-report-action@v1.1.4
   with:
-    version: "v1.1.2"
+    version: "v1.1.4"
     coverage_threshold: "80"
 ```
 
@@ -58,9 +58,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: soulteary/go-test-report-action@v1.1.2
+      - uses: soulteary/go-test-report-action@v1.1.4
         with:
-          version: "v1.1.2"
+          version: "v1.1.4"
           race: "true"
           coverage_threshold: "80"
           package_threshold: "60"
@@ -208,16 +208,16 @@ gtr run \
 Run the action once per module using `directory` and distinct output paths:
 
 ```yaml
-- uses: soulteary/go-test-report-action@v1.1.2
+- uses: soulteary/go-test-report-action@v1.1.4
   with:
-    version: "v1.1.2"
+    version: "v1.1.4"
     directory: services/api
     report_output: services/api/.github/go-test-report.md
     badge_output: services/api/.github/coverage.svg
     json_output: services/api/.github/go-test-report.json
-- uses: soulteary/go-test-report-action@v1.1.2
+- uses: soulteary/go-test-report-action@v1.1.4
   with:
-    version: "v1.1.2"
+    version: "v1.1.4"
     directory: services/worker
     report_output: services/worker/.github/go-test-report.md
     badge_output: services/worker/.github/coverage.svg

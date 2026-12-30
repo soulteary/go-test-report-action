@@ -30,7 +30,7 @@ make all        # fmt-check + vet + test
 Install `golangci-lint` locally with:
 
 ```bash
-go install github.com/golangci/golangci-lint/cmd/golangci-lint@latest
+go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.16.0
 ```
 
 Optionally install [`lefthook`](https://github.com/evilmartians/lefthook) to run
